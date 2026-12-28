@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: theme("colors.canvas");
+    color: theme("colors.ink");
+    font-feature-settings: "tnum" 1;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* One visible focus style for every interactive element. */
+  :focus-visible {
+    outline: 2px solid theme("colors.primary.DEFAULT");
+    outline-offset: 2px;
+  }
+
+  footer :focus-visible {
+    outline-color: theme("colors.accent.DEFAULT");
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: theme("colors.primary.soft");
+  }
+}
+
+@layer components {
+  /* Long-form text on guide, policy and method pages. */
+  .prose-page {
+    max-width: theme("maxWidth.prose");
+  }
+
+  .prose-page h2 {
+    margin-top: 2rem;
+    font-size: theme("fontSize.xl");
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .prose-page p,
+  .prose-page ul,
+  .prose-page ol {
+    margin-top: 0.875rem;
+  }
+
+  .prose-page ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .prose-page ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+
+  .prose-page a {
+    color: theme("colors.primary.DEFAULT");
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

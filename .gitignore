@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env
+.env.local
+node_modules/
+.next/
+out/
+*.sqlite
+.mypy_cache/
+next-env.d.ts
+*.tsbuildinfo
