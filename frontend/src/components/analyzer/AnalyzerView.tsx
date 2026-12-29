@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { useForm } from "react-hook-form";
 import { useForm, type Resolver } from "react-hook-form";
 import { AnalysisView } from "@/components/results/AnalysisView";
 import { ReadingsFields } from "@/components/samples/ReadingsFields";
@@ -13,7 +12,11 @@ import { useAuth } from "@/context/auth";
 import { apiFetch } from "@/lib/api";
 import { applyApiError } from "@/lib/form-errors";
 import { READING_KEYS } from "@/lib/labels";
-import { readingsSchema, type ReadingsInput, type ReadingsOutput } from "@/lib/sample-schema";
+import {
+  readingsSchema,
+  type ReadingsInput,
+  type ReadingsOutput,
+} from "@/lib/sample-schema";
 import type { AnalyzeResponse } from "@/lib/types";
 
 const EMPTY: ReadingsInput = {
@@ -41,7 +44,11 @@ export function AnalyzerView() {
     getValues,
     formState: { errors, isSubmitting },
   } = useForm<ReadingsInput, unknown, ReadingsOutput>({
-   resolver: zodResolver(readingsSchema) as Resolver<ReadingsInput, unknown, ReadingsOutput>,
+    resolver: zodResolver(readingsSchema) as Resolver<
+      ReadingsInput,
+      unknown,
+      ReadingsOutput
+    >,
     defaultValues: EMPTY,
   });
 
@@ -65,7 +72,9 @@ export function AnalyzerView() {
   }
 
   const saveQuery = new URLSearchParams(
-    Object.entries(submitted as Record<string, string>).filter(([, value]) => value !== ""),
+    Object.entries(submitted as Record<string, string>).filter(
+      ([, value]) => value !== "",
+    ),
   ).toString();
   const savePath = `/add-sample${saveQuery ? `?${saveQuery}` : ""}`;
 
@@ -73,7 +82,10 @@ export function AnalyzerView() {
     <div>
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
         {formError ? <Alert tone="error">{formError}</Alert> : null}
-        <ReadingsFields register={(name) => register(name)} errors={errors} />
+        <ReadingsFields
+          register={(name) => register(name)}
+          errors={errors}
+        />
         <div className="flex flex-wrap gap-3">
           <Button type="submit" size="lg" variant="accent" loading={isSubmitting}>
             Analyze water
@@ -91,7 +103,6 @@ export function AnalyzerView() {
           </Button>
         </div>
       </form>
-
       {result ? (
         <div className="mt-12 border-t-2 border-primary pt-8">
           <h2
@@ -105,7 +116,13 @@ export function AnalyzerView() {
             {status === "authed" ? (
               <p>
                 Want to keep this? Save it to your dashboard.{" "}
-                <Link href={savePath} className={buttonClasses({ variant: "primary", className: "mt-3" })}>
+                <Link
+                  href={savePath}
+                  className={buttonClasses({
+                    variant: "primary",
+                    className: "mt-3",
+                  })}
+                >
                   Save this sample
                 </Link>
               </p>
@@ -129,7 +146,10 @@ export function AnalyzerView() {
               </p>
             ) : null}
           </div>
-          <AnalysisView analysis={result.analysis} guidelines={result.guidelines} />
+          <AnalysisView
+            analysis={result.analysis}
+            guidelines={result.guidelines}
+          />
         </div>
       ) : null}
     </div>
