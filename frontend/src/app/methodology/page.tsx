@@ -106,15 +106,15 @@ export default function MethodologyPage() {
 
       <h2>Descaling intervals</h2>
       <p>
-        The interval comes from the LSI at the appliance's temperature, using the band tables in the{" "}
+        The interval comes from the LSI at the appliance&apos;s temperature, using the band tables in the{" "}
         <Link href="/guides/scaling">scaling guide</Link>. These bands are rough household estimates chosen for
-        this site. They are not from a standard or an appliance maker, so follow the appliance's manual.
+        this site. They are not from a standard or an appliance maker, so follow the appliance&apos;s manual.
       </p>
 
       <h2>Detergent dosing</h2>
       <p>
         Classes use total hardness: soft up to 60, moderately hard 61 to 120, hard 121 to 180 and very hard
-        above 180 mg/L as CaCO3. The dose multiplier is 1.0, 1.0, 1.25 and 1.5 of the detergent pack's
+        above 180 mg/L as CaCO3. The dose multiplier is 1.0, 1.0, 1.25 and 1.5 of the detergent pack&apos;s
         standard dose. The multipliers are rough estimates for this site, not a manufacturer instruction.
       </p>
 
