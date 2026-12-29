@@ -40,7 +40,7 @@ export default function TermsPage() {
       <ul>
         <li>Enter values you believe are correct. Results are only as good as the input.</li>
         <li>Confirm important results at a laboratory accredited by NABL before you act on them.</li>
-        <li>Follow your appliance maker's instructions over any interval or dose shown here.</li>
+        <li>Follow your appliance maker&apos;s instructions over any interval or dose shown here.</li>
         <li>
           Ask a doctor before changing water for infants, for people with kidney conditions or for people on
           low-sodium diets.
