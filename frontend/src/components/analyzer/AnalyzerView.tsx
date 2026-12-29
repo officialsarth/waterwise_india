@@ -41,6 +41,7 @@ export function AnalyzerView() {
     getValues,
     formState: { errors, isSubmitting },
   } = useForm<ReadingsInput, unknown, ReadingsOutput>({
+    import { useForm, type Resolver } from "react-hook-form";
    resolver: zodResolver(readingsSchema) as Resolver<ReadingsInput, unknown, ReadingsOutput>,
     defaultValues: EMPTY,
   });
