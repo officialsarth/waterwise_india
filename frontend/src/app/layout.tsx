@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible } from "next/font/google";
 import type { ReactNode } from "react";
-
 import "./globals.css";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -17,6 +16,23 @@ const sans = Atkinson_Hyperlegible({
   variable: "--font-sans",
 });
 
+function resolveMetadataBase(rawUrl: string | undefined): URL {
+  const trimmed = rawUrl?.trim();
+  if (trimmed) {
+    const normalized = /^https?:\/\//i.test(trimmed)
+      ? trimmed
+      : `https://${trimmed}`;
+    try {
+      return new URL(normalized);
+    } catch {
+      // Fall through to default URL.
+    }
+  }
+  return new URL("https://waterwise-india.vercel.app");
+}
+
+const metadataBase = resolveMetadataBase(site.url);
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -24,9 +40,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase,
   applicationName: site.name,
-  title: { default: `${site.name}: water test analysis for India`, template: `%s | ${site.name}` },
+  title: {
+    default: `${site.name}: water test analysis for India`,
+    template: `%s | ${site.name}`,
+  },
   description: site.description,
   openGraph: {
     type: "website",
