@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-
+import { useForm, type Resolver } from "react-hook-form";
 import { AnalysisView } from "@/components/results/AnalysisView";
 import { ReadingsFields } from "@/components/samples/ReadingsFields";
 import { Alert } from "@/components/ui/Alert";
@@ -41,7 +41,6 @@ export function AnalyzerView() {
     getValues,
     formState: { errors, isSubmitting },
   } = useForm<ReadingsInput, unknown, ReadingsOutput>({
-    import { useForm, type Resolver } from "react-hook-form";
    resolver: zodResolver(readingsSchema) as Resolver<ReadingsInput, unknown, ReadingsOutput>,
     defaultValues: EMPTY,
   });
