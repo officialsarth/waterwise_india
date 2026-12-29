@@ -59,7 +59,7 @@ export default function PrivacyPage() {
       <p>
         A sample is kept until you delete it. An account is kept until you delete it. Deleting an account
         also deletes every sample and analysis it owns. Backups kept by the database provider may hold
-        deleted data for a limited time under that provider's policy.
+        deleted data for a limited time under that provider&apos;s policy.
       </p>
 
       <h2>Deleting your data</h2>
